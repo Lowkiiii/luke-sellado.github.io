@@ -16,7 +16,7 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#171b27" />
     <link rel="icon" href="/luke-sellado.github.io/favicon.ico" />
-    <link rel="stylesheet" href="/luke-sellado.github.io/site.css?v=20261222-imagezoom" />
+    <link rel="stylesheet" href="/luke-sellado.github.io/site.css?v=20261222-imagezoom2" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,35 +36,11 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     </header>
     <main id="main"><slot /></main>
     <footer><span>Luke Sellado  /  Backend & AI Automation Engineer</span><a href="/luke-sellado.github.io/projects/">Explore projects</a></footer>
-    <dialog class="image-viewer" aria-label="Project image viewer">
-      <button class="image-viewer-close" type="button" aria-label="Close image">Close image</button>
-      <img alt="" />
-    </dialog>    <script is:inline>
-      const body = document.body;
-      const themeToggle = document.querySelector('.theme-toggle');
-      themeToggle?.addEventListener('click', () => {
-        body.dataset.theme = body.dataset.theme === 'light' ? 'dark' : 'light';
-        try { localStorage.setItem('portfolio-theme', body.dataset.theme); } catch {}
-      });
-      try { if (localStorage.getItem('portfolio-theme') === 'light') body.dataset.theme = 'light'; } catch {}
-
-      const imageViewer = document.querySelector('.image-viewer');
-      const viewerImage = imageViewer?.querySelector('img');
-      document.querySelectorAll('.image-open').forEach((link) => {
-        link.addEventListener('click', (event) => {
-          if (typeof imageViewer?.showModal !== 'function') return;
-          event.preventDefault();
-          const image = link.querySelector('img');
-          viewerImage.src = link.href;
-          viewerImage.alt = image?.alt || 'Project image';
-          imageViewer.showModal();
-        });
-      });
-      imageViewer?.querySelector('.image-viewer-close')?.addEventListener('click', () => imageViewer.close());
-      imageViewer?.addEventListener('click', (event) => { if (event.target === imageViewer) imageViewer.close(); });
-    </script>
+    <dialog class="image-viewer" aria-label="Project image viewer"><button class="image-viewer-close" type="button" aria-label="Close image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="image-viewer-stage"><img alt=""></div></dialog>    <script is:inline>const body=document.body,themeToggle=document.querySelector(".theme-toggle");themeToggle?.addEventListener("click",()=>{body.dataset.theme=body.dataset.theme==="light"?"dark":"light";try{localStorage.setItem("portfolio-theme",body.dataset.theme)}catch{}});try{if(localStorage.getItem("portfolio-theme")==="light")body.dataset.theme="light"}catch{}const imageViewer=document.querySelector(".image-viewer"),viewerImage=imageViewer?.querySelector("img"),viewerStage=imageViewer?.querySelector(".image-viewer-stage");let zoomed=false,dragging=false,moved=false,pointerStartX=0,pointerStartY=0,offsetStartX=0,offsetStartY=0,offsetX=0,offsetY=0;function renderViewerImage(){viewerImage.style.transform=`translate3d(${offsetX}px,${offsetY}px,0) scale(${zoomed?2:1})`;viewerStage.classList.toggle("is-zoomed",zoomed)}document.querySelectorAll(".image-open").forEach(link=>link.addEventListener("click",event=>{if(typeof imageViewer?.showModal!=="function")return;event.preventDefault();const image=link.querySelector("img");viewerImage.src=link.href;viewerImage.alt=image?.alt||"Project image";zoomed=false;offsetX=0;offsetY=0;renderViewerImage();imageViewer.showModal()}));viewerStage?.addEventListener("click",()=>{if(moved){moved=false;return}zoomed=!zoomed;if(!zoomed){offsetX=0;offsetY=0}renderViewerImage()});viewerStage?.addEventListener("pointerdown",event=>{if(!zoomed)return;dragging=true;moved=false;pointerStartX=event.clientX;pointerStartY=event.clientY;offsetStartX=offsetX;offsetStartY=offsetY;viewerStage.setPointerCapture(event.pointerId)});viewerStage?.addEventListener("pointermove",event=>{if(!dragging)return;const dx=event.clientX-pointerStartX,dy=event.clientY-pointerStartY;offsetX=Math.max(-viewerStage.clientWidth*.48,Math.min(viewerStage.clientWidth*.48,offsetStartX+dx));offsetY=Math.max(-viewerStage.clientHeight*.48,Math.min(viewerStage.clientHeight*.48,offsetStartY+dy));if(Math.hypot(dx,dy)>5)moved=true;renderViewerImage()});viewerStage?.addEventListener("pointerup",event=>{dragging=false;if(viewerStage.hasPointerCapture(event.pointerId))viewerStage.releasePointerCapture(event.pointerId)});viewerStage?.addEventListener("pointercancel",()=>{dragging=false});imageViewer?.querySelector(".image-viewer-close")?.addEventListener("click",()=>imageViewer.close());imageViewer?.addEventListener("click",event=>{if(event.target===imageViewer)imageViewer.close()});imageViewer?.addEventListener("close",()=>{zoomed=false;offsetX=0;offsetY=0});</script>
   </body>
 </html>
+
+
 
 
 
