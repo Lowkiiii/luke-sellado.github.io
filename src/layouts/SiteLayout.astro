@@ -1,0 +1,10 @@
+---
+const { title = 'Luke Sellado | Backend & Automation Engineer', description = 'Projects and engineering work by Luke Sellado.', path = '' } = Astro.props;
+const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
+---
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title><meta name="description" content={description} /><link rel="canonical" href={canonical} />
+  <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta name="theme-color" content="#171b27" />
+  <link rel="icon" href="/luke-sellado.github.io/favicon.ico" /><link rel="stylesheet" href="/luke-sellado.github.io/site.css" />
+</head><body><a class="skip" href="#main">Skip to content</a><header class="top"><a class="brand" href="/luke-sellado.github.io/">Luke Sellado<span> / Engineer</span></a><nav aria-label="Main navigation"><a href="/luke-sellado.github.io/projects/">Projects</a><a href="/luke-sellado.github.io/#experience">Experience</a><a href="/luke-sellado.github.io/#skills">Skills</a><a href="/luke-sellado.github.io/Luke_Resume.pdf">Resume</a><a href="mailto:lukesellado04@gmail.com">Contact</a><button class="theme-toggle" type="button" aria-label="Switch color theme">◐</button></nav></header><main id="main"><slot /></main><footer><span>Luke Sellado · Backend & Automation Engineer</span><a href="/luke-sellado.github.io/projects/">Explore projects</a></footer><script is:inline>const b=document.body,t=document.querySelector('.theme-toggle');const saved=localStorage.getItem('portfolio-theme');if(saved==='light')b.dataset.theme='light';t?.addEventListener('click',()=>{b.dataset.theme=b.dataset.theme==='light'?'dark':'light';localStorage.setItem('portfolio-theme',b.dataset.theme)});</script></body></html>

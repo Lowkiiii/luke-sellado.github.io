@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://lowkiiii.github.io/luke-sellado.github.io/sitemap-index.xml
