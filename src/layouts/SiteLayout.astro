@@ -16,7 +16,7 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#171b27" />
     <link rel="icon" href="/luke-sellado.github.io/favicon.ico" />
-    <link rel="stylesheet" href="/luke-sellado.github.io/site.css?v=20261222-projectimages2" />
+    <link rel="stylesheet" href="/luke-sellado.github.io/site.css?v=20261222-imageviewer" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,10 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     </header>
     <main id="main"><slot /></main>
     <footer><span>Luke Sellado  /  Backend & AI Automation Engineer</span><a href="/luke-sellado.github.io/projects/">Explore projects</a></footer>
-    <script is:inline>
+    <dialog class="image-viewer" aria-label="Project image viewer">
+      <button class="image-viewer-close" type="button" aria-label="Close image">Close image</button>
+      <img alt="" />
+    </dialog>    <script is:inline>
       const body = document.body;
       const themeToggle = document.querySelector('.theme-toggle');
       themeToggle?.addEventListener('click', () => {
@@ -44,9 +47,26 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
         try { localStorage.setItem('portfolio-theme', body.dataset.theme); } catch {}
       });
       try { if (localStorage.getItem('portfolio-theme') === 'light') body.dataset.theme = 'light'; } catch {}
+
+      const imageViewer = document.querySelector('.image-viewer');
+      const viewerImage = imageViewer?.querySelector('img');
+      document.querySelectorAll('.image-open').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          if (typeof imageViewer?.showModal !== 'function') return;
+          event.preventDefault();
+          const image = link.querySelector('img');
+          viewerImage.src = link.href;
+          viewerImage.alt = image?.alt || 'Project image';
+          imageViewer.showModal();
+        });
+      });
+      imageViewer?.querySelector('.image-viewer-close')?.addEventListener('click', () => imageViewer.close());
+      imageViewer?.addEventListener('click', (event) => { if (event.target === imageViewer) imageViewer.close(); });
     </script>
   </body>
 </html>
+
+
 
 
 
