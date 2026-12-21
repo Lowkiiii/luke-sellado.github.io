@@ -1,4 +1,4 @@
----
+﻿---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { projects, skills } from '../data/projects.js';
 const featured = projects.slice(0, 4);
@@ -12,9 +12,10 @@ const featured = projects.slice(0, 4);
   </section>
   <section class="section" id="projects">
     <div class="section-head"><div><p class="eyebrow">Selected work</p><h2>Projects built for real workflows</h2></div><a class="button secondary" href="/luke-sellado.github.io/projects/">All projects &#8599;</a></div>
-    <div class="cards">{featured.map((p, i) => <a class="card" href={`/luke-sellado.github.io/projects/${p.slug}/`}><div class="card-image">{p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <span class="monogram">CD</span>}<span class="card-number">0{i + 1}</span></div><div class="card-copy"><p class="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.summary}</p><span class="card-cta">View project <span aria-hidden="true">&#8599;</span></span></div></a>)}</div>
+    <div class="cards">{featured.map((p, i) => <a class="card" href={`/luke-sellado.github.io/projects/${p.slug}/`}><div class="card-image">{p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <span class="monogram">CD</span>}<span class="card-number">0{i + 1}</span></div><div class="card-copy"><p class="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.summary}</p><span class="card-cta">View project</span></div></a>)}</div>
   </section>
   <section class="section experience" id="experience"><p class="eyebrow">Experience</p><h2>Where I have contributed</h2><div class="experience-row"><div><h3>Fandom Agency</h3><p>Lead Programmer &amp; Backend Developer</p></div><span>September 2025 - November 2026</span></div><div class="experience-row"><div><h3>Crave Digital</h3><p>Software Engineer Intern</p></div><span>June - August 2024</span></div></section>
-  <section class="section skills" id="skills"><p class="eyebrow">Capabilities</p><h2>Skills and tools</h2><p class="section-intro">A practical stack for building, integrating, and operating software.</p><div class="skill-groups">{skills.map(g => (<article><h3>{g.group}</h3><div class="chips">{g.items.map(s => <span class="chip">{s}</span>)}</div></article>))}</div><button class="text-link resume-link resume-open" type="button">Preview resume &#8599;</button></section>
+  <section class="section skills" id="skills"><p class="eyebrow">Capabilities</p><h2>Skills and tools</h2><p class="section-intro">A practical stack for building, integrating, and operating software.</p><div class="skill-groups">{skills.map(g => (<article><h3>{g.group}</h3><div class="chips">{g.items.map(s => <span class="chip">{s}</span>)}</div></article>))}</div><a class="text-link resume-link" href="/luke-sellado.github.io/Luke_Resume.pdf" target="_blank" rel="noopener">View resume PDF</a></section>
   <section class="closing"><p class="eyebrow">Have a project in mind?</p><h2>Let us make the complicated parts work.</h2><a class="button primary" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukesellado04%40gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener noreferrer">Contact me &#8599;</a></section>
 </SiteLayout>
+
