@@ -70,7 +70,7 @@
     features: ['Create and manage accounts and balances', 'Deposit, withdraw, and transfer money', 'Filter transaction history by category or account', 'Set savings goals and track progress', 'Schedule automatic goal transfers daily, weekly, monthly, or annually'],
     team: [
       { name: 'Paulo John Jimenea', role: 'Frontend Developer & UI/UX Designer', url: 'https://www.linkedin.com/in/paulojimenea/' },
-      { name: 'Ron Paragoso', role: 'Project collaborator', url: 'https://www.linkedin.com/in/rondparagoso/' },
+      { name: 'Ron Paragoso', role: 'Backend Developer', url: 'https://www.linkedin.com/in/rondparagoso/' },
     ],
   },
 ];
@@ -82,4 +82,5 @@ export const skills = [
   { group: 'AI & integrations', items: ['AI agents', 'OpenAI API', 'ElevenLabs', 'n8n', 'REST APIs'] },
   { group: 'Engineering', items: ['Event-driven microservices', 'Multi-agent orchestration', 'Object-oriented design', 'Agile', 'Data structures & algorithms', 'Thompson Sampling', 'Bayesian A/B testing'] },
 ];
+
 
