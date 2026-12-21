@@ -1,4 +1,4 @@
----
+﻿---
 const { title = 'Luke Sellado | Backend & Automation Engineer', description = 'Projects and engineering work by Luke Sellado.', path = '' } = Astro.props;
 const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
 ---
@@ -26,7 +26,7 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
         <a href="/luke-sellado.github.io/projects/">Projects</a>
         <a href="/luke-sellado.github.io/#experience">Experience</a>
         <a href="/luke-sellado.github.io/#skills">Skills</a>
-        <button class="nav-link resume-open" type="button">Resume</button>
+        <a class="nav-link" href="/luke-sellado.github.io/Luke_Resume.pdf" target="_blank" rel="noopener">Resume</a>
         <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukesellado04%40gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener noreferrer">Contact</a>
         <button class="theme-toggle" type="button" aria-label="Switch color theme">
           <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
@@ -35,27 +35,8 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
       </nav>
     </header>
     <main id="main"><slot /></main>
-    <footer><span>Luke Sellado · Backend & Automation Engineer</span><a href="/luke-sellado.github.io/projects/">Explore projects</a></footer>
-    <dialog class="resume-dialog" aria-labelledby="resume-title">
-      <div class="resume-dialog-head">
-        <div><p class="eyebrow">Resume preview</p><h2 id="resume-title">Luke Sellado</h2></div>
-        <button class="dialog-close" type="button" aria-label="Close resume preview">Close</button>
-      </div>
-      <iframe title="Luke Sellado resume PDF" src="/luke-sellado.github.io/Luke_Resume.pdf#view=FitH"></iframe>
-      <div class="resume-actions">
-        <a class="button primary" href="/luke-sellado.github.io/Luke_Resume.pdf" download>Download PDF</a>
-        <a class="button secondary" href="/luke-sellado.github.io/Luke_Resume.pdf" target="_blank" rel="noopener">Open full resume</a>
-      </div>
-    </dialog>
+    <footer><span>Luke Sellado Â· Backend & Automation Engineer</span><a href="/luke-sellado.github.io/projects/">Explore projects</a></footer>
     <script is:inline>
-      const resumeDialog = document.querySelector('.resume-dialog');
-      const openResume = () => {
-        if (typeof resumeDialog?.showModal === 'function') resumeDialog.showModal();
-        else window.open('/luke-sellado.github.io/Luke_Resume.pdf', '_blank', 'noopener');
-      };
-      document.querySelectorAll('.resume-open').forEach((button) => button.addEventListener('click', openResume));
-      document.querySelector('.dialog-close')?.addEventListener('click', () => resumeDialog?.close());
-      resumeDialog?.addEventListener('click', (event) => { if (event.target === resumeDialog) resumeDialog.close(); });
       const body = document.body;
       const themeToggle = document.querySelector('.theme-toggle');
       themeToggle?.addEventListener('click', () => {
@@ -66,3 +47,5 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     </script>
   </body>
 </html>
+
+
