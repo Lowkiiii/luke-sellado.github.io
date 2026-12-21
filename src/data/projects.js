@@ -6,8 +6,8 @@ export const projects = [
     tags: ['Python', 'AsyncIO', 'Redis Streams', 'PostgreSQL', 'Docker', 'Google Cloud', 'OpenAI API'],
     problem: 'Creator operations needed to handle high message volume consistently while supporting model-specific context and revenue workflows.',
     work: 'Led backend development of an event-driven microservices platform and multi-agent orchestration. Built asynchronous processing, stream-based coordination, persistence, and production deployment workflows. The codebase initializes six top-level orchestration components, including deterministic control logic, plus four internal helper components. They are not ten independent agents, and they do not all run on every message.',
-    impact: 'Supported operations across eight models and processed more than 12,000 fans. During operating periods, the business reported approximately $1,000–$2,000 in daily PPV revenue.',
-    note: 'Daily PPV range is owner-reported during operating periods. The screenshot shows a single 24-hour dashboard snapshot, not an average.',
+    impact: 'The automation handled an estimated 1,000–2,000 fans per day across the supported operations.',
+    note: 'Separately, reported PPV revenue was approximately $1,000–$2,000 per day during operating periods. The dashboard image shows one 24-hour reporting window, not a daily average.',
     gallery: [
       { src: '/luke-sellado.github.io/project-images/aphrodite-dashboard.webp', alt: 'Aphrodite operator dashboard with a 24-hour view; fan identifiers are blurred', caption: 'Operator dashboard: a 24-hour view of script purchase activity. Fan identifiers are blurred.' },
       { src: '/luke-sellado.github.io/project-images/aphrodite-architecture.svg', alt: 'High-level map of the Aphrodite event-driven orchestration components', caption: 'High-level component map based on the local orchestrator code. Components are context-dependent and do not all run for every message.' },
