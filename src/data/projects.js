@@ -2,12 +2,16 @@ export const projects = [
   {
     slug: 'project-aphrodite', title: 'Project Aphrodite', category: 'AI automation platform',
     summary: 'An event-driven creator operations platform that coordinates fan engagement across eight models.',
-    role: 'Lead Programmer & Backend Developer', period: 'Sep 2025–Nov 2026', image: '/luke-sellado.github.io/project-images/aphrodite-dashboard.webp', imageAlt: 'Sanitized Project Aphrodite analytics dashboard showing a 24-hour snapshot',
+    role: 'Lead Programmer & Backend Developer', period: 'Sep 2025–Nov 2026', image: '/luke-sellado.github.io/project-images/aphrodite-dashboard.webp', imageAlt: 'Aphrodite operator dashboard showing script purchase metrics for the last 24 hours',
     tags: ['Python', 'AsyncIO', 'Redis Streams', 'PostgreSQL', 'Docker', 'Google Cloud'],
     problem: 'Creator operations needed to handle high message volume consistently while supporting model-specific context and revenue workflows.',
     work: 'Led backend development of an event-driven microservices platform and multi-agent orchestration. Built asynchronous processing, stream-based coordination, persistence, and production deployment workflows. The codebase initializes six top-level orchestration components, including deterministic control logic, plus four internal helper components. They are not ten independent agents, and they do not all run on every message.',
     impact: 'Supported operations across eight models and processed more than 12,000 fans. During operating periods, the business reported approximately $1,000–$2,000 in daily PPV revenue.',
     note: 'Daily PPV range is owner-reported during operating periods. The screenshot shows a single 24-hour dashboard snapshot, not an average.',
+    gallery: [
+      { src: '/luke-sellado.github.io/project-images/aphrodite-dashboard.webp', alt: 'Aphrodite operator dashboard with a 24-hour view; fan identifiers are blurred', caption: 'Operator dashboard: a 24-hour view of script purchase activity. Fan identifiers are blurred.' },
+      { src: '/luke-sellado.github.io/project-images/aphrodite-architecture.svg', alt: 'High-level map of the Aphrodite event-driven orchestration components', caption: 'High-level component map based on the local orchestrator code. Components are context-dependent and do not all run for every message.' },
+    ],
   },
   {
     slug: 'ai-dental-receptionist', title: 'AI Dental Receptionist', category: 'Voice AI',
@@ -29,12 +33,23 @@ export const projects = [
   },
   {
     slug: 'lasallefolio', title: 'LasalleFolio', category: 'Student platform',
-    summary: 'A social networking and portfolio web app built for USLS students.',
-    role: 'Backend Developer & Lead Programmer', period: '2024–2025', image: '/luke-sellado.github.io/project-images/lasallefolio.webp', imageAlt: 'Redacted view of the LasalleFolio student platform',
-    tags: ['Laravel', 'PHP', 'REST APIs', 'Recommendation systems'],
-    problem: 'Students needed one place to present work, connect with peers, and discover relevant campus content.',
-    work: 'Led programming and backend work for the web app, including more than 40 RESTful APIs and collaborative-filtering content recommendations.',
-    impact: 'The project won first place in the Thesis Poster Presentation at the 2025 IT/CS Expo.',
+    summary: 'A gamified portfolio-building and social networking web app for students, powered by collaborative filtering.',
+    role: 'Backend Developer', period: '2024–2025', image: '/luke-sellado.github.io/project-images/lasallefolio.webp', imageAlt: 'Luke Sellado profile card in the LasalleFolio student platform',
+    tags: ['Laravel', 'PHP', 'REST APIs', 'Collaborative filtering', 'Jaccard similarity'],
+    problem: 'Students needed a more engaging way to present achievements and projects, build professional connections, and discover relevant work. Our team pursued a web platform with game mechanics even though our course focused on game development.',
+    work: 'As Backend Developer, built RESTful APIs and a collaborative-filtering recommendation system using Jaccard similarity to personalize portfolio content and connection suggestions. The platform also includes portfolio management, networking, leaderboards, badges, experience points, rankings, and career assessment.',
+    impact: 'Won Best Thesis at IT/CS Expo 2025, Best Web Development Technologies Project Concept at Computer Science Night 2024, and Best Thesis Project Innovators at Computer Science Night 2024.',
+    awards: ['Best Thesis, IT/CS Expo 2025 (the certificate records first place in the Thesis Poster Presentation)', 'Best Web Development Technologies Project Concept, Computer Science Night 2024', 'Best Thesis Project Innovators, Computer Science Night 2024'],
+    gallery: [
+      { src: '/luke-sellado.github.io/project-images/lasallefolio.webp', alt: 'Luke Sellado profile card in the LasalleFolio student platform', caption: 'LasalleFolio profile and portfolio view.' },
+      { src: '/luke-sellado.github.io/project-images/lasallefolio-award.webp', alt: 'LasalleFolio first-place Thesis Poster Presentation certificate', caption: 'Certificate excerpt: first place in the Thesis Poster Presentation, April 2025.' },
+    ],
+    team: [
+      { name: 'Jose Emmanuel Felizario', role: 'Quality Assurance & Documentation', url: 'https://www.linkedin.com/in/insejous/' },
+      { name: 'Kerschtine Billones', role: 'Project Manager & Software Engineer', url: 'https://www.linkedin.com/in/kerschbillones/' },
+      { name: 'Paulo John Jimenea', role: 'Frontend Developer & UI/UX Designer', url: 'https://www.linkedin.com/in/paulojimenea/' },
+      { name: 'Joseph Mark Anthony Huelgas', role: 'Technical Adviser', url: 'https://www.linkedin.com/in/jmahuelgas/' },
+    ],
   },
   {
     slug: 'lagaw-nir', title: 'Lagaw-NIR', category: 'Tourism management',
@@ -46,13 +61,18 @@ export const projects = [
     impact: 'Delivered a secure web application concept. The supplied dashboard image is illustrative and its displayed sample metrics are not presented as production results.',
   },
   {
-    slug: 'crave-digital-finance-tracker', title: 'Crave Digital Finance Tracker', category: 'Finance tracking',
-    summary: 'An enterprise-oriented finance tracking web application developed during my software engineering internship.',
-    role: 'Software Engineer Intern', period: 'Jun-Aug 2024', image: '/luke-sellado.github.io/project-images/crave-finance-tracker.webp', imageAlt: 'Concept finance tracker dashboard with placeholder identity and sample data',
-    tags: ['Laravel', 'PHP', 'MySQL', 'Microservices', 'Laravel Eloquent'],
-    problem: 'Build a finance tracking application that organizes account and transaction data and supports day-to-day finance workflows.',
-    work: 'Contributed Laravel/PHP development, authentication and data management, application features, and relational database design. Worked in a microservices-based architecture with more than five services; implemented eight related database tables with Laravel Eloquent and MySQL.',
-    impact: 'Contributed to an application with more than 15 functional features. The supplied dashboard image is a concept view with placeholder identity and sample financial data; those displayed amounts are not project results.',
+    slug: 'crave-digital-finance-tracker', title: 'Bud-Yet', category: 'Finance tracker · Crave Digital',
+    summary: 'A Laravel finance tracker for managing accounts, transactions, savings goals, and scheduled transfers, built during my Crave Digital internship.',
+    role: 'Team Lead & Backend Developer', period: 'Jun-Aug 2024', image: '/luke-sellado.github.io/project-images/crave-finance-tracker.webp', imageAlt: 'Bud-Yet finance tracker concept dashboard with placeholder identity and sample data',
+    tags: ['Laravel', 'PHP', 'MySQL', 'Tailwind CSS', 'Microservices'],
+    problem: 'People need a clear way to track spending, manage multiple accounts, and make progress toward savings goals.',
+    work: 'Led backend development. Built account and balance management, deposits, withdrawals and transfers, filterable transaction history, savings goals, and an automated savings scheduler for daily, weekly, monthly, or annual transfers. The application used a microservices architecture with more than five services, authentication, and eight related database tables using Laravel Eloquent and MySQL.',
+    impact: 'The team delivered more than 15 functional features. The supplied dashboard image is a concept view with placeholder identity and sample financial data; the displayed amounts are not project results.',
+    features: ['Create and manage accounts and balances', 'Deposit, withdraw, and transfer money', 'Filter transaction history by category or account', 'Set savings goals and track progress', 'Schedule automatic goal transfers daily, weekly, monthly, or annually'],
+    team: [
+      { name: 'Paulo John Jimenea', role: 'Frontend Developer & UI/UX Designer', url: 'https://www.linkedin.com/in/paulojimenea/' },
+      { name: 'Ron Paragoso', role: 'Project collaborator', url: 'https://www.linkedin.com/in/rondparagoso/' },
+    ],
   },
 ];
 

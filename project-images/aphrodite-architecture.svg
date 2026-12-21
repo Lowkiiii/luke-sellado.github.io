@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">Project Aphrodite high-level component map</title>
+  <desc id="desc">An incoming event branches across orchestration components, internal message-processing helpers, and a separate guard layer, with Redis and PostgreSQL supporting state.</desc>
+  <rect width="1200" height="820" rx="22" fill="#151a26"/>
+  <text x="56" y="70" fill="#a78bfa" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">PROJECT APHRODITE / SYSTEM MAP</text>
+  <text x="56" y="115" fill="#f1f3f8" font-family="Arial,sans-serif" font-size="30" font-weight="700">Event-driven orchestration, organized by responsibility</text>
+  <text x="56" y="148" fill="#aab2c0" font-family="Arial,sans-serif" font-size="16">A high-level code map. Components are context-dependent and do not all run for every message.</text>
+  <rect x="408" y="184" width="384" height="70" rx="12" fill="#222a3b" stroke="#7c66c5" stroke-width="2"/>
+  <text x="600" y="216" text-anchor="middle" fill="#f2efff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Incoming conversation events</text>
+  <text x="600" y="239" text-anchor="middle" fill="#aab2c0" font-family="Arial,sans-serif" font-size="13">Eight model operations</text>
+  <path d="M600 254V282M600 282H210V304M600 282V304M600 282H990V304" fill="none" stroke="#7566a8" stroke-width="2"/>
+  <circle cx="600" cy="282" r="5" fill="#a78bfa"/>
+  <rect x="48" y="304" width="350" height="370" rx="14" fill="#1c2332" stroke="#394356"/>
+  <text x="72" y="342" fill="#c9bbff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Six top-level components</text>
+  <text x="72" y="373" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Conversation State Classifier</text>
+  <text x="72" y="413" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Script Alignment Checker</text>
+  <text x="72" y="453" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Enhanced Context Bridge Agent</text>
+  <text x="72" y="493" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Script Progression Controller</text>
+  <text x="72" y="533" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Smoke and Mirrors Processor</text>
+  <text x="72" y="573" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Message Summarizer</text>
+  <rect x="72" y="608" width="300" height="40" rx="8" fill="#28233a"/>
+  <text x="88" y="633" fill="#c9bbff" font-family="Arial,sans-serif" font-size="13">Progression controller is deterministic.</text>
+  <rect x="425" y="304" width="350" height="370" rx="14" fill="#1c2332" stroke="#394356"/>
+  <text x="449" y="342" fill="#c9bbff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Internal processing helpers</text>
+  <text x="449" y="373" fill="#aab2c0" font-family="Arial,sans-serif" font-size="13">Nested under the message-processing pipeline</text>
+  <rect x="449" y="397" width="302" height="42" rx="8" fill="#252d3d"/><text x="465" y="424" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Energy Analyzer</text>
+  <rect x="449" y="451" width="302" height="42" rx="8" fill="#252d3d"/><text x="465" y="478" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Path Router</text>
+  <rect x="449" y="505" width="302" height="42" rx="8" fill="#252d3d"/><text x="465" y="532" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Quality Agent</text>
+  <rect x="449" y="559" width="302" height="42" rx="8" fill="#252d3d"/><text x="465" y="586" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Transformation Agent</text>
+  <text x="449" y="637" fill="#aab2c0" font-family="Arial,sans-serif" font-size="12">Helpers are not four additional top-level agents.</text>
+  <rect x="802" y="304" width="350" height="370" rx="14" fill="#1c2332" stroke="#394356"/>
+  <text x="826" y="342" fill="#c9bbff" font-family="Arial,sans-serif" font-size="18" font-weight="700">Separate guard layer</text>
+  <text x="826" y="382" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Guard Orchestrator</text>
+  <text x="826" y="423" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Safety and revenue checks</text>
+  <text x="826" y="464" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Persona and bridge safety</text>
+  <text x="826" y="505" fill="#e9edf5" font-family="Arial,sans-serif" font-size="14">Grief handling and validation</text>
+  <rect x="826" y="550" width="302" height="80" rx="8" fill="#252d3d"/>
+  <text x="842" y="581" fill="#aab2c0" font-family="Arial,sans-serif" font-size="13">Safety checks are a separate layer</text>
+  <text x="842" y="604" fill="#aab2c0" font-family="Arial,sans-serif" font-size="13">alongside the orchestration pipeline.</text>
+  <path d="M224 674V708H600M600 674V708M976 674V708H600" fill="none" stroke="#7566a8" stroke-width="2"/>
+  <rect x="330" y="708" width="540" height="54" rx="12" fill="#222a3b" stroke="#394356"/>
+  <text x="600" y="742" text-anchor="middle" fill="#e9edf5" font-family="Arial,sans-serif" font-size="16" font-weight="700">Redis Streams + PostgreSQL  /  Docker + Google Cloud</text>
+</svg>
