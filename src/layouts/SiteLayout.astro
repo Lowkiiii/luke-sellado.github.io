@@ -16,7 +16,7 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#171b27" />
     <link rel="icon" href="/luke-sellado.github.io/favicon.ico" />
-    <link rel="stylesheet" href="/luke-sellado.github.io/site.css" />
+    <link rel="stylesheet" href="/luke-sellado.github.io/site.css?v=20261221-contactfix" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -27,8 +27,11 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
         <a href="/luke-sellado.github.io/#experience">Experience</a>
         <a href="/luke-sellado.github.io/#skills">Skills</a>
         <button class="nav-link resume-open" type="button">Resume</button>
-        <a href="mailto:lukesellado04@gmail.com">Contact</a>
-        <button class="theme-toggle" type="button" aria-label="Switch color theme">◐</button>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=lukesellado04%40gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener noreferrer">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" /></svg>
+          <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.6 8.6 0 1 0 20.2 15.2Z" /></svg>
+        </button>
       </nav>
     </header>
     <main id="main"><slot /></main>
@@ -45,18 +48,21 @@ const canonical = `https://lowkiiii.github.io/luke-sellado.github.io${path}`;
       </div>
     </dialog>
     <script is:inline>
-      const body = document.body;
-      const themeToggle = document.querySelector('.theme-toggle');
-      const savedTheme = localStorage.getItem('portfolio-theme');
-      if (savedTheme === 'light') body.dataset.theme = 'light';
-      themeToggle?.addEventListener('click', () => {
-        body.dataset.theme = body.dataset.theme === 'light' ? 'dark' : 'light';
-        localStorage.setItem('portfolio-theme', body.dataset.theme);
-      });
       const resumeDialog = document.querySelector('.resume-dialog');
-      document.querySelectorAll('.resume-open').forEach((button) => button.addEventListener('click', () => resumeDialog?.showModal()));
+      const openResume = () => {
+        if (typeof resumeDialog?.showModal === 'function') resumeDialog.showModal();
+        else window.open('/luke-sellado.github.io/Luke_Resume.pdf', '_blank', 'noopener');
+      };
+      document.querySelectorAll('.resume-open').forEach((button) => button.addEventListener('click', openResume));
       document.querySelector('.dialog-close')?.addEventListener('click', () => resumeDialog?.close());
       resumeDialog?.addEventListener('click', (event) => { if (event.target === resumeDialog) resumeDialog.close(); });
+      const body = document.body;
+      const themeToggle = document.querySelector('.theme-toggle');
+      themeToggle?.addEventListener('click', () => {
+        body.dataset.theme = body.dataset.theme === 'light' ? 'dark' : 'light';
+        try { localStorage.setItem('portfolio-theme', body.dataset.theme); } catch {}
+      });
+      try { if (localStorage.getItem('portfolio-theme') === 'light') body.dataset.theme = 'light'; } catch {}
     </script>
   </body>
 </html>
