@@ -3,8 +3,9 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { projects } from '../../data/projects.js';
 ---
 <SiteLayout title="Projects | Luke Sellado" description="Case studies for AI automation, backend platforms, workflow automation, and web applications built by Luke Sellado." path="/projects/">
-  <section class="page-intro"><p class="eyebrow">Selected work Â· 2024â€“2026</p><h1>Projects</h1><p class="lede">A closer look at the systems Iâ€™ve built, the problems they address, and my role in bringing them to life.</p></section>
-  <section class="section project-grid" aria-label="Project case studies">{projects.map((p, i) => <a class="card" href={`/luke-sellado.github.io/projects/${p.slug}/`}><div class="card-image">{p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <span class="monogram">CD</span>}<span class="card-number">0{i + 1}</span></div><div class="card-copy"><p class="eyebrow">{p.category} Â· {p.period}</p><h2>{p.title}</h2><p>{p.summary}</p><span class="card-cta">View project <span aria-hidden="true">â†—</span></span></div></a>)}</section>
+  <section class="page-intro"><p class="eyebrow">Selected work  /  2024-2026</p><h1>Projects</h1><p class="lede">A closer look at the systems I've built, the problems they address, and my role in bringing them to life.</p></section>
+  <section class="section project-grid" aria-label="Project case studies">{projects.map((p, i) => <a class="card" href={`/luke-sellado.github.io/projects/${p.slug}/`}><div class="card-image">{p.image ? <img src={p.image} alt={p.imageAlt} loading="lazy" /> : <span class="monogram">CD</span>}<span class="card-number">0{i + 1}</span></div><div class="card-copy"><p class="eyebrow">{p.category}  /  {p.period}</p><h2>{p.title}</h2><p>{p.summary}</p><span class="card-cta">View project <span aria-hidden="true"></span></span></div></a>)}</section>
 </SiteLayout>
+
 
 
